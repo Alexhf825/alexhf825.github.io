@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(root) { animation-duration: .28s; }
+
+  ::view-transition-old(root) {
+    animation: .22s ease-out both page-fade-out;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: .28s cubic-bezier(.22, .75, .3, 1) both page-fade-in;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes page-fade-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes page-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+}

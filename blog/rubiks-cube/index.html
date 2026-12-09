@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三阶魔方还原原理</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=corner-derivation">
+  <link rel="stylesheet" href="../../page-transition.css">
+  <script defer src="cube.js"></script>
+  <script defer src="cases.js?v=section-focus"></script>
+  <script defer src="viewer.js?v=corner-comparison-view"></script>
+  <script defer src="article.js?v=corner-comparison-perspective"></script>
+</head>
+<body>
+  <main class="shell">
+    <nav class="site-nav" aria-label="个人主页">
+      <a href="../../#writing" lang="en">← Haifei Liu</a>
+    </nav>
+    <header class="hero">
+      <h1>三阶魔方还原原理</h1>
+      <p class="author">haifei Liu</p>
+    </header>
+    <article class="article">
+      <h2>前言</h2>
+      <p>这是一篇简单的3阶魔方还原原理介绍，假期里，为打发时间，我尝试解决这个问题。在三天不作参考独立摸索之后，我找到了一种十分初等的解法，用不到任何数学知识，但并不是很快，不过这也是一段难忘的回忆，于是我希望将我的想法记录下来并作分享。为了不剥夺创新的乐趣，在阅读本文之前，你可以自己花费一点时间思考魔方的解法，同时由于本人水平有限，一定有比文中更好的解法抑或是更深入的理解，欢迎读者留下自己的见解及指正。</p>
+      <h2 id="section-1">1 一些观点</h2>
+      <h3 id="section-1-1">1.1 块归位</h3>
+      <p>首先，让我们重新审视这个<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math></span>的魔方，它有六个面，26个方块，其中我们将这些方块分为6个中心块、12个棱块以及8个角块。我们要做的，就是将一个打乱的魔方复原至六面同色的状态。事实上，相比于复原六“面”，采用将这26个“块”归位的观点能够大大简化问题。<a href="#fig-0">图 1</a>展示了从打乱到复原的过程。</p>
+      <figure class="cube-figure" id="fig-0" data-figure="0" data-kind="replay" aria-label="图 1">
+        <div class="figure-mount"></div>
+        <figcaption>图 1　从打乱到复原</figcaption>
+      </figure>
+      <p>而在转动过程中，中心块、棱块和角块的变化都会有一定的特性。例如最显然的便是中心块的相对位置始终不变，在本文中，我们不对中间层进行转动。因为中间层的转动相当于向相反方向转动与中间层相邻的两层边层。在不考虑时间因素的情况下，这也是对问题的一种简化。而至于棱块和角块的一些特性也并不复杂，我们会在复原实例中进行讲解。</p>
+      <h3 id="section-1-2">1.2 简单变换</h3>
+      <p>固定一个视角看这个魔方，我们将转动魔方某一层一次称为一次<strong>简单变换</strong>，由于本文中只转动边层，所以一次简单变换将对一层中的4个棱块和4个角块生效。</p>
+      <figure class="cube-figure" id="fig-1" data-figure="1" data-kind="replay" data-focus-by-default aria-label="图 2">
+        <div class="figure-mount"></div>
+        <figcaption>图 2　简单变换</figcaption>
+      </figure>
+      <p>如<a href="#fig-1">图 2</a>所示，以棱块为例，我们做一次转动，若我们记该简单变换为<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1</annotation></semantics></math></span>,其将A变换至原来B的位置，这时我们也说，A<strong>替换</strong>了B。我们在这里强调替换，是因为若你看完本文，会发现<strong>替换</strong>这个概念就是我们解法的核心</p>
+      <p>而显然我们将该层再转回去，就相当于不做变换，我们将对应的简单变换记作<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">P_1^{-1}</annotation></semantics></math></span>.</p>
+      <div class="display-math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>=</mo><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">P_1P_1^{-1} =P_1^{-1}P_1=I</annotation></semantics></math></span></div>
+      <p>其中<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span>是单位变换，它作用在魔方上无事发生。</p>
+      <p>下面我们便开始着手复原。</p>
+      <h2 id="section-2">2 底层复原</h2>
+      <h3 id="section-2-1">2.1 底层棱块</h3>
+      <p>我们采取的方法是从底部白色块开始逐层还原。底层的复原难度并不大，这里我们略微看一下底层棱块复原过程中的一种情形，看看它能不能给我们带来一些启发。</p>
+      <p>我们将底层白色中心块面向我们，我们希望将A移动至A'的位置，同时不改变已经复原好的另外三个白色棱块的位置，过程见<a href="#fig-3">图 3</a>。</p>
+      <figure class="cube-figure" id="fig-3" data-figure="3" data-kind="replay" data-focus-by-default aria-label="图 3">
+        <div class="figure-mount"></div>
+        <figcaption>图 3　底层十字</figcaption>
+      </figure>
+      <p>我们这里做了五次变换，也许光看图片你会觉得有一点小麻烦且对为什么这么做一头雾水，但当我们将这些变换全部写在一起成为一个和变换，即</p>
+      <div class="display-math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>P</mi><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mi mathvariant="bold-italic">T</mi><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1^{-1}P_2^{-1}\boldsymbol{T}P_2P_1</annotation></semantics></math></span></div>
+      <p>我们很容易发现这五个简单变换组成的和变换具有非常清晰的结构，即我们在<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>P</mi><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(P_1^{-1}P_2^{-1})(P_2P_1)</annotation></semantics></math></span>之间简单的插入了一次变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>,这究竟有什么效果？不妨让我们来看看在<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>作用前后，魔方发生了什么变化。</p>
+      <figure class="cube-figure" id="fig-4" data-figure="4" data-kind="replay" data-focus-by-default aria-label="图 4">
+        <div class="figure-mount"></div>
+        <figcaption>图 4　<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>替换</figcaption>
+      </figure>
+      <p>如<a href="#fig-4">图 4</a>所示，变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>使棱块 A 移到 A′ 在转动前所占的槽位。而在这五步之后，A便出现在了A’原来的位置，而原来已经还原的白色棱块没有发生变化，这正是我们一开始所希望做的。这之中的原因其实非常简单，若我们不作变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>,那么<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>P</mi><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1^{-1}P_2^{-1}P_2P_1</annotation></semantics></math></span>便是一个单位变换，它什么效果都没有，最后A和A'会各自回到它们原来的位置。而我们在过程中做一次替换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>后再继续对魔方做逆变换，那么最后A便顶替了A'，自然A回到A'原来的位置。事实上会发生替换的不仅是A块，所有会受到变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>影响的方块上都会发生这种现象。而对那些不受<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>影响的方块,例如B,它相当于只做变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>P</mi><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1^{-1}P_2^{-1}P_2P_1</annotation></semantics></math></span>，即不发生变化。而这就是我们进行<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P_2</annotation></semantics></math></span>变换的原因，我们不希望B受到T的影响。</p>
+      <p>让我们追踪一下在上述过程中发生轮换的棱块，我们发现四个棱块的移动轨迹构成了一个闭合路径，如<a href="#fig-5">图 5</a>所示。</p>
+      <figure class="cube-figure" id="fig-5" data-figure="5" data-kind="replay" aria-label="图 5">
+        <span class="figure-anchor" id="fig-5-a"></span><span class="figure-anchor" id="fig-5-b"></span><div class="figure-mount"></div>
+        <figcaption>图 5　棱块的轮换路径与准备步骤</figcaption>
+      </figure>
+      <p>而我们已经解释过，这种变化正是由<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>引起的。那么不妨让我们反过来思考，如果我们想要轮换这四个方块，那么我们只需要将这四个方块先做某个变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>全部移动至同一面后，进行替换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, 再做逆变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P&#x27;</annotation></semantics></math></span>即可。将四个棱块移到同一层的准备步骤也见<a href="#fig-5">图 5</a>。事实上，这正是我们这种解法的核心思想，在第二，三层的还原中我们将主要用到它。</p>
+      <h3 id="section-2-2">2.2 底层角块</h3>
+      <p>我们以最后一个白色角块的复原为例，其他三个也可以用同样的方法归位。保持白色中心块朝向我们，把角块 A 转到目标槽位的正后方。按 A 的白色贴纸朝向，可以分成三种情况。</p>
+      <p><strong>第一种，白色贴纸朝右。</strong>先转右层，把目标槽位带到后层。再转后层，让 A 接替这个槽位，最后转回右层，A 就归位了（<a href="#fig-6">图 6</a>）。</p>
+      <figure class="cube-figure" id="fig-6" data-figure="corner-insert-side" data-kind="replay" data-focus-by-default aria-label="图 6">
+        <div class="figure-mount"></div>
+        <figcaption>图 6　第一种，白色贴纸朝右</figcaption>
+      </figure>
+      <p><strong>第二种，白色贴纸朝上。</strong>这次先转上层，把目标槽位带到后层。再转后层，让 A 接替这个槽位，最后转回上层（<a href="#fig-corner-insert">图 7</a>）。</p>
+      <figure class="cube-figure" id="fig-corner-insert" data-figure="corner-insert" data-kind="replay" data-focus-by-default aria-label="图 7">
+        <div class="figure-mount"></div>
+        <figcaption>图 7　第二种，白色贴纸朝上</figcaption>
+      </figure>
+      <p><strong>第三种，白色贴纸朝后。</strong>先按<a href="#fig-7">图 8</a>改变 A 的朝向，让白色贴纸朝上。A 此时仍在原来的槽位，已经变成了第二种情形，接着按<a href="#fig-corner-insert">图 7</a>的方法归位。</p>
+      <figure class="cube-figure" id="fig-7" data-figure="7" data-kind="replay" data-focus-by-default aria-label="图 8">
+        <div class="figure-mount"></div>
+        <figcaption>图 8　第三种，白色贴纸从朝后转为朝上</figcaption>
+      </figure>
+      <h2 id="section-3">3 中间层复原</h2>
+      <aside><strong>注 3.1</strong> 在本节中，我们将带黄色面的角块全部涂黄.下图中A,B,C,D是本节中参与讨论的主要方块。</aside>
+      <p>在中间层中，我们需要复原四个棱块。我们依然只看最后一个棱块的复原，其他三个可以完全套用此方法。我们将已复原好的底层（白色面）朝下，此时的状态如<a href="#fig-8">图 9</a>所示。</p>
+      <figure class="cube-figure" id="fig-8" data-figure="8" data-kind="still" aria-label="图 9">
+        <div class="figure-mount"></div>
+        <figcaption>图 9　最后一个中层棱块的初始状态</figcaption>
+      </figure>
+      <p>中间层的复原比底层复杂一些，因为我们需要在不改变底部和中间层其他方块的前提下将图中A棱块替换至B棱块的位置。让我们看看我们具体需要解决什么问题，按之前的分析，如果我们需要用A替换B，那么我们必须先把A和B放在同一层(顶层)中，做到这一步我们只需轻轻旋转一下，见<a href="#fig-9">图 10</a>。</p>
+      <figure class="cube-figure" id="fig-9" data-figure="9" data-kind="replay" aria-label="图 10">
+        <div class="figure-mount"></div>
+        <figcaption>图 10　将棱块 A 和 B 放到顶层</figcaption>
+      </figure>
+      <p>但是如果我们现在就做替换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>,那么很明显C角块便会受到影响，在所有变换完成后不能回到原来的位置，导致最终我们打乱了底层的复原。那么自然的，我们希望此时C不出现在顶层，但总要有方块来作为C的替身，而这个替身当然不能是中下两层中已经复原好的其他方块，那么便只能是顶层带黄色面的角块了，同时在做替换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>的时候，我们希望顶层中只有黄色角块，这样底部复原好的角块就不会受此次变换的影响，最终保持不动。</p>
+      <p>所以现在我们的目的很明确，我们希望在<a href="#fig-9">图 10</a>的变换之后，用一个黄色角块D替换掉C，同时最好不改变顶层其他方块，这个要求很简单就能实现，如<a href="#fig-10">图 11</a>所示。</p>
+      <figure class="cube-figure" id="fig-10" data-figure="10" data-kind="replay" aria-label="图 11">
+        <div class="figure-mount"></div>
+        <figcaption>图 11　角块保护</figcaption>
+      </figure>
+      <p>这样我们就做好了进行替换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>前的所有预备工作，我们将上面所有简单变换的乘积记作<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mi>n</mi></msub><mo>…</mo><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P=P_n\dots P_1</annotation></semantics></math></span>,相应地，记<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msubsup><mi>P</mi><mn>1</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>…</mo><msubsup><mi>P</mi><mi>n</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">P&#x27;=P_1^{-1}\dots P_n^{-1}</annotation></semantics></math></span>,中间层还原的全过程见<a href="#fig-11">图 12</a>。</p>
+      <figure class="cube-figure" id="fig-11" data-figure="11" data-kind="replay" aria-label="图 12">
+        <div class="figure-mount"></div>
+        <figcaption>图 12　<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P&#x27;TP</annotation></semantics></math></span>全过程</figcaption>
+      </figure>
+      <h2 id="section-4">4 顶层复原</h2>
+      <p>许多人也许在自己初次尝试复原魔方时，到这一步便停下了，因为前两层可以靠不断地去试来还原，但第三层这样做便很难实现，好在我们在前两层的复原中一直遵循着<strong>替换</strong>的思想前进，继续跟随这个思想的指引，第三层和前两层的还原殊途同归，实质无异。</p>
+      <h3 id="section-4-1">4.1 顶层复原原理概述</h3>
+      <p>在开始之前，让我们回顾一下，我们是怎么复原魔方的底层的。我们先做了底层棱块复原，当时，我们用五个步骤将A替换至A’的位置，同时使得白色面与白色中心块位于同一平面上（<a href="#fig-12-i">图 13(i)</a>）。当然，我们也可以在保持底层另外三个棱块的位置和朝向的情况下让A的绿色面出现在底面（<a href="#fig-12-ii">图 13(ii)</a>）。这意味着我们可以让底层的四个白色棱块以任意朝向出现在底层的任意位置。</p>
+      <figure class="cube-figure" id="fig-12" data-figure="12" data-kind="replay" data-focus-by-default aria-label="图 13">
+        <span class="figure-anchor" id="fig-12-i" data-variant="white"></span><span class="figure-anchor" id="fig-12-ii" data-variant="green"></span><div class="figure-mount"></div>
+        <figcaption>图 13　棱块复原的两种情况</figcaption>
+      </figure>
+      <p>同样的道理，在让角块自旋时（<a href="#fig-7">图 8</a>），由于角块的自旋不改变底层其他的方块，所以我们也可以让底层的四个白色角块在不改变四个棱块的同时以任意朝向出现在底层的任意位置。综上所述，我们可以做到让所有带白色面的方块以任意朝向出现在底层的任意位置。事实上， 任意方块都可以以任意朝向出现在底层的任意位置，当然，棱块只能出现在棱块的位置，角块只能出现在角块的位置.</p>
+      <p>这意味着在只考虑去拼魔方的一层时，我们是很自由的，当然也包括顶层。我们也可以让带黄色面的方块以任意朝向出现在顶层的任意位置，但此时中下已还原好两层势必会被打乱。可是这并不重要，让我们再回顾一下在中间层还原时我们用的手段，见<a href="#fig-11">图 12</a>，我们用了一个<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P&#x27;TP</annotation></semantics></math></span>型的变换完成了中间层的复原，在这类型的变换下，只有受到替换步<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>影响的八个方块会发生空间位置的变化，其他所有方块都不发生改变。 而这对解决顶层复原问题已经足够了。顶层复原实质上就是四个带黄色面的棱块之间、四个带黄色面的角块之间进行某种轮换，因此，一旦我们知道四个棱(角)块之间的轮换顺序，我们就可以用一个由简单变换组成的变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>在顶层按这个顺序重新排好四个带黄色面棱(角)块的位置, 此时虽然中下两层的方块已被打乱，但接下来的替换步<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>只会影响到在顶层的方块，也就是带黄色面的角块. 再对魔方进行逆变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P&#x27;</annotation></semantics></math></span>后，中下两层的方块又会全部回到他们原来的位置，只有受替换步<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>影响的八个方块发生了变化，因此，我们只要保证第一步变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>之后，出现在顶层的全是黄色方块，那么我们就可以完全不管此时中下两层的情况.如果你在变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>后对这八个方块的相对位置排列是正确的，那么在所有变换完成后，魔方就复原了.</p>
+      <p>又由于在不管中下两层的情况下，我们可以没有任何困难地将任意带黄色面的方块按任意位置放在顶层，因此现在所有的问题就只剩下了:如何确定顶层棱(角)块的轮换顺序？我们将结合示例进行讲解.</p>
+      <h3 id="section-4-2">4.2 顶层棱块复原</h3>
+      <p>我们以<a href="#fig-13">图 14</a>的魔方为例进行复原。</p>
+      <figure class="cube-figure" id="fig-13" data-figure="13" data-kind="still" aria-label="图 14">
+        <div class="figure-mount"></div>
+        <figcaption>图 14　顶层棱块复原示例</figcaption>
+      </figure>
+      <p>图中红绿蓝橙四个棱块分别为R,G,B,O(英文首字母)。从上往下看，对当前棱块做如<a href="#fig-14">图 15</a>所示轮换即可得到复原态时的棱块相对顺序。</p>
+      <figure class="cube-figure" id="fig-14" data-figure="14" data-kind="still" data-focus-by-default data-side-by-side aria-label="图 15">
+        <label class="comparison-focus" hidden>
+          <input type="checkbox" data-comparison-focus> 突出相关块
+        </label>
+        <div class="figure-mount"></div>
+        <figcaption>图 15　棱块轮换</figcaption>
+      </figure>
+      <p>故在<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>变换后顶层棱块的相对位置应为R<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span>O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span>G<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span>B<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span>R(从上往下看顺时针),同时须保证角块均带黄色面，之后做替换步<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>,再做逆变换<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P&#x27;</annotation></semantics></math></span>,即完成了顶层棱块的复原.具体步骤如<a href="#fig-15">图 16</a>所示。</p>
+      <p>注意在做替换步前，还要注意棱块的朝向，例如我们在所有变换完成后希望R的黄色面出现在顶面。在变换之前R的黄色面是位于侧面的，而它替换的方块O的黄色面出现在顶面。故此时注意，在替换步时，R的黄色面应当替换O的黄色面，否则最后虽然R会回到正确的位置，但它的朝向却不对了。</p>
+      <figure class="cube-figure" id="fig-15" data-figure="15" data-kind="replay" data-focus-by-default aria-label="图 16">
+        <div class="figure-mount"></div>
+        <figcaption>图 16　顶层棱块复原全过程</figcaption>
+      </figure>
+      <h3 id="section-4-3">4.3 顶层角块复原</h3>
+      <p>角块的复原其实和棱块是完全一致的，若你已经理解了之前讲的所有内容，到这里你便可以尝试自己完成最后的复原了。为了文章的完整性，我们继续以<a href="#fig-16">图 17</a>的魔方为例。</p>
+      <p>先看已经复原的四个顶层棱块。准备 <var>P</var> 保持四个棱槽的位置和朝向，替换 <var>T</var> 却会把整个顶层转一格，棱块也跟着偏一格。撤销 <var>P</var> 后，这一格的偏移还在。<a href="#fig-18">图 20</a>的最后一转与 <var>T</var> 方向相反，把四个棱块重新对齐侧面中心。</p>
+      <p>这最后一转也会带动角块。要找撤销 <var>P</var> 后的目标，就从完全复原的魔方出发，沿图 20 最后一转的反方向转一格，得到图 17 右侧的 iii。对照同一个槽位里的角块，便可读出 A → B → D → C → A。A → B 表示 A 要去 B 原来的槽位。<a href="#fig-15">图 16</a>末尾也有一次整层对齐，<a href="#fig-14">图 15</a>先确定的是棱块的相对顺序。</p>
+      <figure class="cube-figure" id="fig-16" data-figure="16" data-kind="still" data-side-by-side data-corner-comparison aria-label="图 17">
+        <div class="figure-mount"></div>
+        <nav class="examples corner-replacements" data-corner-steps aria-label="选择要比较的一次角块接替"></nav>
+        <p class="corner-match" data-corner-match aria-live="polite"></p>
+        <table class="corner-color-cycle">
+          <caption>每行依次读出一张贴纸的接替关系</caption>
+        </table>
+        <figcaption>图 17　顶层角块的起始状态与目标 iii</figcaption>
+      </figure>
+      <p>再定贴纸的朝向。以 A → B 为例，起始状态里，B 朝蓝色中心的那张贴纸是红色的。目标 iii 里，同一位置是 A 的橙色贴纸。撤销 <var>P</var> 会把这个贴纸位置一起带回 B 原来的槽位，所以做 <var>T</var> 时，A 的橙贴纸要接到 B 的红贴纸所在的位置。其余贴纸也按两个状态的同一面配对。</p>
+      <p>根据这些对应，用 <var>P</var> 把角块的槽位和朝向都摆好，同时保持已复原顶层棱块的位置和朝向。<a href="#fig-17-b">图 18</a> 从摆好后的状态 ii 开始，只做一次替换 <var>T</var>。</p>
+      <figure class="cube-figure" id="fig-17-b" data-figure="corner-turn" data-kind="replay" aria-label="图 18">
+        <div class="figure-mount"></div>
+        <figcaption>图 18　从状态 ii 转动一次 <var>T</var></figcaption>
+      </figure>
+      <p>把准备和撤销加回来，就得到<a href="#fig-17-a">图 19</a>的全过程。回放完成时到达右侧预先定出的状态 iii。</p>
+      <figure class="cube-figure" id="fig-17" data-figure="17" data-kind="replay" aria-label="图 19">
+        <span class="figure-anchor" id="fig-17-a"></span><div class="figure-mount"></div>
+        <figcaption>图 19　顶层角块复原全过程</figcaption>
+      </figure>
+      <p>最后，如<a href="#fig-18">图 20</a>所示，只需轻轻转动一下，一个三阶魔方的复原就大功告成啦！完结撒花！</p>
+      <figure class="cube-figure" id="fig-18" data-figure="18" data-kind="replay" aria-label="图 20">
+        <div class="figure-mount"></div>
+        <figcaption>图 20　完结撒花！</figcaption>
+      </figure>
+      <h2 id="section-5">5 结束语</h2>
+      <p>以上就是我们用<strong>替换</strong>的思想解决一个魔方的所有步骤。有些比较敏感的读者可能在第三层的还原中会提出一些问题，例如在棱块和角块复原时，我们都是依靠前一个方块去推后一个方块的朝向，那么当最后一个方块替换第一个方块时，颜色面还能相吻合吗？又例如是否在自己实践还原顶层角块时会出现一种文中没有提及的情况，它不能用<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P&#x27;TP</annotation></semantics></math></span>的方法还原呢？以上这两个问题我们都能做出回答:第一个问题, 有的情况可能需要读者小小举一反三一下, 在轮换顶层棱块时，可以轮换两次，三次或是反方向轮换, 这些轮换包含了ABCD的所有六种相对排列方式,至于棱(角)块最后一个方块和第一个方块的颜色面吻合问题,如果魔方可解,推理无误,颜色是必定吻合的;第二个问题,在还原顶层角块时,如果魔方可解,推理无误,则一定可以通过轮换角块的方式还原. 对这两个问题的充分回答,也保证了本文的方法可以稳定还原一个无误的三阶魔方.至于这两个问题的证明,我们在附录中大概列出想法，具体的细节大家有兴趣可以自己补充。</p>
+      <h2 id="appendices">Appendices</h2>
+      <h3>问题一</h3>
+      <p>回想我们在进行棱块的轮换时，在替换步中不仅需要注意棱块顺序，还需要注意面面的对应，很容易知道经过适当的布局，我们至少能保证在还原后四个棱块回到正确的位置且至少三个棱块的颜色面朝向是正确的，则此时第四个面的朝向也必定是正确的，否则此时魔方所有棱块中只有一个棱块进行了翻转，这样的情况是不可能出现在一个正常的魔方身上的，详情可以参考<a href="http://www.rubik.com.cn/group.htm">http://www.rubik.com.cn/group.htm</a>.</p>
+      <h3>问题二</h3>
+      <p>在还原顶层角块时，注意在做完变换后棱块也会顺（逆）时针轮换一次，所以在最后一步时我们做了一步把顶层转回来的操作。由于棱块跟着轮换，所以会出现一种情况，那就是角块位置无需改变，这时先打乱角块顺序，之后同问题一，通过适当的设计，在替换之后我们至少可以使两个角块回归正确的位置,这时在还原以后，剩下的两个角块必然回归到正确的位置，这时因为若把魔方对应到一个26级对称群，由于每次单位变换做的是偶变换（两个不相交的四元轮换乘积），所以魔方的所有可能状态是一个偶变换，所以不可能出现只有两个方块交换位置的情况，因为这时魔方对应了一个奇变换。既然方块能回到正确的位置，这时我们再考虑在设计的过程中能否保持面的朝向也是正确的。同问题一，容易知道这个时候至少能使得还原后三个方块面朝向是正确的，这时最后一个方块面朝向也必然是正确的，因为不可能出现只有一个角块扭转的情况。同样详情可以参考上面列出的网站。</p>
+    </article>
+    <noscript><p>请启用 JavaScript 以操作交互式魔方。</p></noscript>
+  </main>
+  <template id="cube-player">
+    <div class="cube-player">
+      <nav class="examples" data-control="examples" aria-label="切换这幅图的示意状态" hidden></nav>
+      <div class="workspace">
+        <div class="stage">
+          <label class="piece-focus" data-control="focus-option" hidden>
+            <input type="checkbox" data-control="focus"> 突出相关块
+          </label>
+          <canvas data-control="cube" tabindex="0">您的浏览器不支持画布。</canvas>
+          <p class="cube-hint">拖动或使用方向键换视角</p>
+          <button class="reset-view" data-control="reset-view" type="button">重置视角</button>
+        </div>
+        <div class="player" data-control="player">
+          <div class="step-detail" aria-live="polite" aria-atomic="true">
+            <h3 data-control="step-title"></h3>
+            <p data-control="step-explanation"></p>
+          </div>
+          <div class="controls">
+            <button data-control="previous" type="button">上一步</button>
+            <button data-control="next" type="button">下一步</button>
+          </div>
+          <div class="timeline">
+            <input data-control="progress" type="range" min="0" value="0" max="1" step="0.01" aria-label="回放进度">
+            <output data-control="position"></output>
+          </div>
+        </div>
+      </div>
+      <p class="figure-note" data-control="figure-note" hidden></p>
+    </div>
+  </template>
+</body>
+</html>

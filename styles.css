@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  color: #242622;
+  background: #fff;
+  --muted: #565954;
+  --link: #365064;
+}
+
+* { box-sizing: border-box; }
+
+body,
+h1,
+h2,
+h3,
+p { margin: 0; }
+
+body { line-height: 1.6; }
+
+.page {
+  width: min(calc(100% - 3rem), 51rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 4rem;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: clamp(5.5rem, 20vw, 9.75rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+}
+
+.profile-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: .5rem;
+  background: #f0f1ef;
+  color: #5a5e56;
+  font-size: clamp(1.5rem, 4vw, 2.55rem);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 5vw, 3.05rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+
+.affiliation {
+  margin-top: .56rem;
+  color: var(--muted);
+  font-size: 1.04rem;
+}
+
+.email {
+  display: inline-block;
+  margin-top: .22rem;
+  overflow-wrap: anywhere;
+}
+
+.bio {
+  margin-top: 1.55rem;
+  font-size: 1.06rem;
+  text-wrap: pretty;
+}
+
+.publications, .writing { margin-top: 2.65rem; }
+
+h2 {
+  margin-bottom: 1.05rem;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr);
+  gap: 1.55rem;
+  align-items: center;
+}
+
+.entry-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .38rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.42;
+  font-weight: 650;
+  letter-spacing: -.017em;
+  text-wrap: pretty;
+}
+
+.authors,
+.entry-summary {
+  color: var(--muted);
+  margin-top: .36rem;
+}
+
+.authors { font-size: .96rem; }
+
+.authors strong { color: #242622; }
+
+.entry-links { display: flex; flex-wrap: wrap; column-gap: .9rem; }
+
+.entry-link {
+  display: inline-block;
+  margin-top: .48rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.email,
+.bio a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+
+.email:hover,
+.bio a:hover,
+.entry-link:hover { color: #1c2932; }
+a:focus-visible { outline: 2px solid #252623; outline-offset: 4px; }
+.entry-link span { margin-left: .16em; }
+
+@media (max-width: 600px) {
+  .profile { grid-template-columns: clamp(3.3rem, 17vw, 5.5rem) minmax(0, 1fr); }
+  .affiliation { font-size: 1rem; }
+  .publications, .writing { margin-top: 2.2rem; }
+  .entry { grid-template-columns: 1fr; gap: .85rem; }
+  .entry-image { max-width: 19rem; }
+}
